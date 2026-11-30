@@ -21,11 +21,22 @@ jobs:
       - if: runner.os == 'macOS'
         run: pyinstaller --noconfirm --windowed --name CatatanPrivat --collect-all mysql.connector app.py
       - if: runner.os == 'Windows'
-        run: pyinstaller --noconfirm --distpath dist/v1.2.2 --workpath build/v1.2.2 CatatanPrivat.spec
+        run: pyinstaller --noconfirm --distpath dist/v1.2.3 --workpath build/v1.2.3 CatatanPrivat.spec
       - name: Windows installer
         if: runner.os == 'Windows'
         shell: pwsh
         run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer/windows.iss'
+      - name: Uji pemasangan Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $target = Join-Path $env:RUNNER_TEMP 'Catatan Privat test'
+          $setup = (Resolve-Path 'dist/v1.2.3/CatatanPrivat-Windows-Setup.exe').Path
+          $arguments = '/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /NOICONS /MERGETASKS=!desktopicon /DIR="{0}"' -f $target
+          $result = Start-Process -FilePath $setup -ArgumentList $arguments -Wait -PassThru
+          if ($result.ExitCode -ne 0) { throw "Installer gagal (kode $($result.ExitCode))." }
+          if (!(Test-Path (Join-Path $target 'CatatanPrivat.exe'))) { throw 'Aplikasi belum terpasang.' }
+          if ((Get-FileHash (Join-Path $target 'database.sql')).Hash -ne (Get-FileHash 'database.sql').Hash) { throw 'Dump MySQL tidak cocok.' }
       - name: macOS disk image
         if: runner.os == 'macOS'
         run: |
@@ -37,11 +48,11 @@ jobs:
         with:
           name: installer-${{ matrix.os }}
           path: |
-            dist/v1.2.2/*Setup.exe
+            dist/v1.2.3/*Setup.exe
             dist/*.dmg
       - uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/')
         with:
           files: |
-            dist/v1.2.2/*Setup.exe
+            dist/v1.2.3/*Setup.exe
             dist/*.dmg

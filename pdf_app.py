@@ -11,6 +11,8 @@ from PySide6.QtWidgets import (
 from pdf_database import PDFDatabase, read_pdf
 from sharing import pack_pdf, read_shared
 
+VERSION = "1.2.3"
+
 STYLE = """
 QWidget { background: #f5f7fa; color: #243247; font-family: 'Segoe UI'; font-size: 10pt; }
 QLabel#heading { font-size: 25pt; font-weight: 700; }
@@ -91,7 +93,7 @@ class ConnectionDialog(QDialog):
         self.worker = None
         self.auto_attempted = False
         self.closing = False
-        self.setWindowTitle("Catatan Privat • 1.2.1")
+        self.setWindowTitle(f"Catatan Privat • {VERSION}")
         self.setMinimumWidth(460)
         self.settings = QSettings("CatatanPrivat", "Desktop")
         layout = QFormLayout(self)
@@ -244,7 +246,7 @@ class Window(QMainWindow):
         super().__init__()
         self.db, self.current_id, self.pending = db, None, None
         self.rows, self.dirty, self.loading = [], False, False
-        self.setWindowTitle("Catatan Privat • 1.2.1")
+        self.setWindowTitle(f"Catatan Privat • {VERSION}")
         self.resize(1100, 740)
         self.setMinimumSize(760, 560)
         root = QWidget()
@@ -569,7 +571,7 @@ def open_shared(parent):
 def main():
     import sys
     app = QApplication(sys.argv)
-    app.setApplicationVersion("1.2.2")
+    app.setApplicationVersion(VERSION)
     app.setStyle("Fusion")
     app.setStyleSheet(STYLE)
     connection = ConnectionDialog()
