@@ -1,11 +1,17 @@
-# Catatan Privat
+# Implementasi Kriptografi Stream XOR pada Brankas PDF
 
-Aplikasi desktop Python untuk tugas CRUD MySQL dengan Stream XOR. Nama, deskripsi, dan isi PDF dienkripsi sebelum disimpan. Ukuran PDF maksimal 10 MiB.
+Proyek **Tugas Sesi 6 — Implementasi Kriptografi**. Aplikasi desktop **Catatan Privat** mendemonstrasikan operasi Create, Read, Update, dan Delete di MySQL dengan enkripsi simetris Stream XOR.
+
+## Inovasi proyek
+
+Simulasi CRUD diterapkan pada brankas dokumen. Aplikasi mengenkripsi nama, deskripsi, dan isi PDF sebelum menyimpannya di MySQL. Pengguna dapat membuka dokumen dengan password brankas dan melihat cuplikan ciphertext untuk memeriksa hasil enkripsi.
+
+PDF juga bisa dibagikan sebagai file `.xpdf` dengan password terpisah. Penerima membuka file itu lewat aplikasi tanpa perlu akses ke MySQL pengirim.
 
 ## Menjalankan di Windows
 
 1. Nyalakan **MySQL** di Laragon. Gunakan MySQL 8 untuk demonstrasi tugas.
-2. Jalankan installer Windows dari **Releases** jika tersedia. Untuk menjalankan dari kode sumber, gunakan Python 3.12 atau lebih baru dan jalankan perintah ini dari folder proyek.
+2. Jalankan [installer Windows](https://github.com/MuhammadRasyad/implementasi-kriptografi-stream-xor/releases/latest). Untuk menjalankan dari kode sumber, gunakan Python 3.12 atau lebih baru dan jalankan perintah ini dari folder proyek.
 
    ```powershell
    py -3.12 -m venv .venv
@@ -20,19 +26,19 @@ Aplikasi desktop Python untuk tugas CRUD MySQL dengan Stream XOR. Nama, deskrips
 
 | Aksi | Langkah |
 | --- | --- |
-| Tambah | Klik **Tambah PDF**, pilih file, lalu klik **Simpan**. |
+| Tambah | Klik **Tambah PDF**, pilih file hingga 10 MiB, lalu klik **Simpan**. |
 | Baca | Pilih PDF di daftar. Lihat metadata, **Lihat ciphertext**, atau ekspor salinan PDF. |
 | Ubah | Edit nama atau deskripsi, atau pilih PDF pengganti, lalu simpan. |
 | Hapus | Pilih PDF, klik **Hapus**, lalu konfirmasi. |
 
-File `.xpdf` bisa dibuka lewat aplikasi tanpa MySQL menggunakan password berbagi. Ekspor biasa menghasilkan PDF yang dapat dibaca langsung.
+Ekspor biasa menghasilkan PDF yang dapat dibaca langsung.
 
 ## Dump MySQL
 
 [`database.sql`](database.sql) memuat struktur tabel. Untuk impor manual dari terminal yang punya MySQL client, jalankan `mysql -u root -p` lalu gunakan perintah berikut di prompt MySQL. Hilangkan `-p` jika password MySQL kosong.
 
 ```sql
-SOURCE C:/path/ke/catatan-privat/database.sql;
+SOURCE C:/path/ke/database.sql;
 ```
 
 ## Cara kerja

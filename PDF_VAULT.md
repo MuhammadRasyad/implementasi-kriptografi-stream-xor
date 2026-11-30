@@ -1,4 +1,4 @@
-# Catatan teknis
+# Catatan teknis Stream XOR pada brankas PDF
 
 ## Database dan format data
 
