@@ -45,16 +45,36 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe app.py
 ```
 
-## Mencoba CRUD
+## Panduan bergambar
 
-| Aksi | Langkah |
-| --- | --- |
-| Tambah | Klik **Tambah PDF**, pilih file hingga 10 MiB, lalu klik **Simpan**. |
-| Baca | Pilih PDF di daftar. Lihat metadata, **Lihat ciphertext**, atau ekspor salinan PDF. |
-| Ubah | Edit nama atau deskripsi, atau pilih PDF pengganti, lalu simpan. |
-| Hapus | Pilih PDF, klik **Hapus**, lalu konfirmasi. |
+Ikuti nomor pada kotak merah. Screenshot memakai dokumen contoh.
 
-Ekspor biasa menghasilkan PDF yang dapat dibaca langsung.
+### 1. Buat atau buka brankas
+
+1. Setelah MySQL aktif, isi **Password brankas** dan **Konfirmasi**. Gunakan minimal 8 karakter.
+2. Klik **Buat brankas**. Saat membuka kembali brankas, masukkan password yang sama dan klik **Buka brankas**.
+
+![Layar pembuatan brankas dengan kotak 1 pada kolom password dan konfirmasi, lalu kotak 2 pada tombol Buat brankas.](docs/panduan/01-buat-brankas.png)
+
+### 2. Tambah PDF
+
+1. Klik **Tambah PDF**.
+2. Klik **Pilih / ganti PDF**, lalu pilih file hingga 10 MiB.
+3. Isi nama dokumen dan deskripsi jika perlu.
+4. Klik **Simpan**.
+
+![Panel tambah PDF dengan empat kotak bernomor pada tombol Tambah PDF, tombol pilih file, kolom nama dan deskripsi, serta tombol Simpan.](docs/panduan/02-tambah-pdf.png)
+
+### 3. Baca, ubah, bagikan, atau hapus PDF
+
+1. Pilih dokumen untuk melihat detail. Untuk mengubahnya, edit nama atau deskripsi, atau pilih file pengganti, lalu klik **Simpan**.
+2. Klik **Ekspor PDF tanpa perlindungan** untuk menyimpan salinan PDF biasa.
+3. Klik **Bagikan terenkripsi (.xpdf)** untuk membuat file berbagi. Tetapkan password berbagi dan sampaikan password ke penerima secara terpisah.
+4. Klik **Hapus** dan konfirmasi untuk menghapus dokumen dari brankas.
+
+Gulir panel kanan jika tombol belum terlihat. Untuk melihat hasil enkripsi, buka **Lanjutan**, lalu pilih **Lihat data terenkripsi**.
+
+![Panel pengelolaan PDF dengan kotak 1 pada dokumen terpilih, kotak 2 pada tombol ekspor, kotak 3 pada tombol berbagi, dan kotak 4 pada tombol hapus.](docs/panduan/03-kelola-pdf.png)
 
 ## Dump MySQL
 
