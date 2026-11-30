@@ -1,0 +1,47 @@
+name: Build aplikasi
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [windows-latest, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt pyinstaller
+      - run: python -m unittest discover -s tests -v
+      - if: runner.os == 'macOS'
+        run: pyinstaller --noconfirm --windowed --name CatatanPrivat --collect-all mysql.connector app.py
+      - if: runner.os == 'Windows'
+        run: pyinstaller --noconfirm --distpath dist/v1.2.2 --workpath build/v1.2.2 CatatanPrivat.spec
+      - name: Windows installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer/windows.iss'
+      - name: macOS disk image
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p dmg
+          cp -R dist/CatatanPrivat.app dmg/
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname "Catatan Privat" -srcfolder dmg -ov -format UDZO "dist/CatatanPrivat-macOS-${{ runner.arch }}.dmg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ matrix.os }}
+          path: |
+            dist/v1.2.2/*Setup.exe
+            dist/*.dmg
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: |
+            dist/v1.2.2/*Setup.exe
+            dist/*.dmg

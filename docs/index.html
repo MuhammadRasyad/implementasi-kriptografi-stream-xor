@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unduh Catatan Privat</title>
+<style>
+body{font:17px/1.7 system-ui,sans-serif;background:#f5f6f8;color:#202936;max-width:760px;margin:12vh auto;padding:24px}
+h1{font-size:44px;line-height:1.2}a{color:#215bb5}.downloads{display:flex;gap:12px;flex-wrap:wrap;margin:32px 0}.downloads a{background:#215bb5;color:white;text-decoration:none;padding:12px 20px;border-radius:8px}small{color:#526070}
+</style>
+<main>
+<h1>Catatan Privat</h1>
+<p>Simpan dan kelola PDF terenkripsi di MySQL lokal.</p>
+<div class="downloads">
+<a data-file="CatatanPrivat-Windows-Setup.exe" href="../">Unduh untuk Windows</a>
+</div>
+<p>Nyalakan MySQL di Laragon sebelum membuka aplikasi. Buat password brankas pada penggunaan pertama. PDF dapat berukuran hingga 10 MiB.</p>
+<p><a id="guide" href="../">Panduan pemasangan dan kode sumber</a></p>
+</main>
+<script>
+const owner=location.hostname.split('.')[0];
+const repo=location.pathname.split('/').filter(Boolean)[0];
+if(location.hostname.endsWith('.github.io') && repo){
+ const base=`https://github.com/${owner}/${repo}`;
+ document.querySelectorAll('[data-file]').forEach(a=>a.href=`${base}/releases/latest/download/${a.dataset.file}`);
+ document.querySelector('#guide').href=base+'#readme';
+}
+</script>
+</html>
